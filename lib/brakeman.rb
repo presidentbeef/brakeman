@@ -419,11 +419,21 @@ module Brakeman
   #
   # Optionally checks that the latest version is at least
   # the specified number of days old.
+  #
+  # Fails open: if the latest version cannot be determined
+  # (e.g. rubygems.org is unreachable), no error is returned.
   def self.ensure_latest(days_old: 0)
     require 'date'
 
     current = Brakeman::Version
-    latest = Gem.latest_spec_for('brakeman')
+    latest = begin
+               Gem.latest_spec_for('brakeman')
+             rescue StandardError
+               nil
+             end
+
+    return false unless latest
+
     release_date = latest.date.to_date
     latest_version = latest.version.to_s
 
