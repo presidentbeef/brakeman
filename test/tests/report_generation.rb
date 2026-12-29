@@ -33,13 +33,6 @@ class TestReportGeneration < Minitest::Test
     assert (expected_keys - report_hash.keys).empty?, "Expected #{expected_keys - report_hash.keys} to be empty"
   end
 
-  def test_codeclimate_sanity
-    report = @@report.to_codeclimate
-
-    assert report.is_a? String
-    refute report.include? Dir.pwd # Ensure output does not include absolute paths
-  end
-
   def test_csv_sanity
     headers = ["Confidence", "Warning Type", "CWE", "File", "Line", "Message", "Code", "User Input", "Check Name", "Warning Code", "Fingerprint", "Link"]
     report = @@report.to_csv

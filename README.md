@@ -194,23 +194,11 @@ There are a couple [GitHub Actions](https://github.com/marketplace?type=actions&
     gem build brakeman.gemspec
     gem install brakeman*.gem
 
-# Who is Using Brakeman?
-
-* [Code Climate](https://codeclimate.com/)
-* [GitHub](https://github.com/)
-* [Groupon](http://www.groupon.com/)
-* [New Relic](http://newrelic.com)
-* [Twitter](https://twitter.com/)
-
-[..and more!](http://brakemanscanner.org/brakeman_users)
-
 # Homepage/News
 
 Website: http://brakemanscanner.org/
 
-Twitter: https://twitter.com/brakeman
-
-Chat: https://gitter.im/presidentbeef/brakeman
+Source: https://github.com/presidentbeef/brakeman
 
 # License
 
