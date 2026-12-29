@@ -291,8 +291,6 @@ class ConfigTests < Minitest::Test
     output_format_tester({}, [:to_s])
     output_format_tester({:output_format => :html}, [:to_html])
     output_format_tester({:output_format => :to_html}, [:to_html])
-    output_format_tester({:output_format => :cc}, [:to_codeclimate])
-    output_format_tester({:output_format => :to_codeclimate}, [:to_codeclimate])
     output_format_tester({:output_format => :csv}, [:to_csv])
     output_format_tester({:output_format => :to_csv}, [:to_csv])
     output_format_tester({:output_format => :pdf}, [:to_pdf])
@@ -320,7 +318,7 @@ class ConfigTests < Minitest::Test
     output_format_tester({:output_files => ['xx.csv', 'xx.xxx']}, [:to_csv, :to_text])
     output_format_tester({:output_files => ['xx.md', 'xx.xxx']}, [:to_markdown, :to_text])
     output_format_tester({:output_files => ['xx.xx', 'xx.xx']}, [:to_text, :to_text])
-    output_format_tester({:output_files => ['xx.cc', 'xx.table']}, [:to_codeclimate, :to_table])
+    output_format_tester({:output_files => ['xx.html', 'xx.table']}, [:to_html, :to_table])
     output_format_tester({:output_files => ['xx.plain', 'xx.text']}, [:to_text, :to_text])
     output_format_tester({:output_files => ['xx.html', 'xx.pdf', 'xx.csv', 'xx.tabs', 'xx.json', 'xx.md', 'xx.github']}, [:to_html, :to_pdf, :to_csv, :to_tabs, :to_json, :to_markdown, :to_github])
   end

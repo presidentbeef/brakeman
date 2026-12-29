@@ -286,8 +286,6 @@ module Brakeman
       [:to_json]
     when :markdown, :to_markdown
       [:to_markdown]
-    when :cc, :to_cc, :codeclimate, :to_codeclimate
-      [:to_codeclimate]
     when :plain ,:to_plain, :text, :to_text, :to_s
       [:to_text]
     when :table, :to_table
@@ -321,8 +319,6 @@ module Brakeman
         :to_json
       when /\.md$/i
         :to_markdown
-      when /(\.cc|\.codeclimate)$/i
-        :to_codeclimate
       when /\.plain$/i
         :to_text
       when /\.table$/i

@@ -236,8 +236,6 @@ class BrakemanOptionsTest < Minitest::Test
       tabs: :to_tabs,
       json: :to_json,
       markdown: :to_markdown,
-      codeclimate: :to_codeclimate,
-      cc: :to_cc,
       plain: :to_plain
     }
 
