@@ -418,6 +418,20 @@ class ConfigTests < Minitest::Test
     end
   end
 
+  def test_ensure_latest_fails_open_when_unreachable
+    Gem.stub :latest_spec_for, nil do
+      refute Brakeman.ensure_latest
+    end
+  end
+
+  def test_ensure_latest_fails_open_on_error
+    raiser = ->(*) { raise Errno::ECONNREFUSED }
+
+    Gem.stub :latest_spec_for, raiser do
+      refute Brakeman.ensure_latest
+    end
+  end
+
   def test_ensure_latest_too_new
     test_spec = Gem::Specification.new do |s|
       s.version = Brakeman::Version
